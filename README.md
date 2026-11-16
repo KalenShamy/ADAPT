@@ -42,6 +42,14 @@ Per input, in `--out-dir`:
 | `<name>.fhir.json` | Unless `--no-fhir`: FHIR document Bundle (see below) |
 | `<name>.report.txt` | Unmatched sections and the LLM step's result |
 
+To render a protocol JSON to docx again, for example after editing `<name>.generated.json` by hand, without re-running extraction or the LLM:
+
+```sh
+../.venv/bin/python -m converter.render ../output/<name>.generated.json
+```
+
+It reads `<name>.layout.json` and `<name>.assets/` from the same folder, checks the JSON against the schema, and writes `<name>.docx` (or `<name>.pre-llm.docx` from `<name>.json`). `--out` picks another path and `--template` another template.
+
 Each draft prompt carries the ICH M11 specification's user guidance for that section (`resources/research/m11_user_guidance.json`) and, for a few rationale sections, a short style excerpt from a published v011 protocol. The LLM step only drafts sections the source gives a basis for. Sections it can't support stay red `[NOT EXTRACTED]`. The report lists which sections were drafted, which had no basis, and which failed. LLM calls then read structured fields from the protocol text: the 1.1.2 Overall Design values, the section 6 interventions table, the 9.2 safety event reporting table, 12.2 country requirements (only when 12.2 is empty), 12.3 amendment history and the section 3 objectives with their estimands. Each value is highlighted and flagged for review, and answers that don't fit the schema are dropped. Where objectives are extracted, the source text they replace is removed from section 3. Dose form and route stay as the source's own words because the schema wants EDQM codes the converter can't look up. In 5.2 and 5.3, numbered criteria are renumbered as one flat list and sponsor category subheadings are dropped (the report lists them). Sections the M11 specification marks optional or conditional that are still empty after drafting are left out of `<name>.docx` and listed in the report.
 
 Input is a PDF or a Word (.docx) file. In a .docx, tracked insertions are kept and tracked deletions are dropped. In a PDF, scanned pages stay images; there is no OCR. In Word, update the table of contents to populate page numbers.
