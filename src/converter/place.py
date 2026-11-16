@@ -22,7 +22,7 @@ from converter.generate.guidance import template_sections
 from converter.parts import tag_collection_parts
 from converter.cross_references import rewrite_cross_references
 from converter.title_page import TITLE_PAGE_UNMAPPED_ID, TitlePageFiller, collect
-from converter.restructure import front_parts, iter_blocks, restructure
+from converter.restructure import NO_CONTENT_PLACEHOLDER, front_parts, iter_blocks, restructure
 
 sys.path.insert(0, str(SCHEMA_DIR))
 from minimal_instance_builder import minimal_instance  # noqa: E402
@@ -188,7 +188,8 @@ def place_node(protocol: JsonObject, schema: JsonObject, placer: Placer, node, t
         template_ancestor["additional_subsections"].append(
             placer.additional_subsection(node, template_ancestor["number"]))
         return
-    if node.blocks:
+    # a node holding only the "no corresponding content" marker has no source text: the section stays missing
+    if any(getattr(block, "text", None) != NO_CONTENT_PLACEHOLDER for block in node.blocks):
         if "populated" in allowed_statuses(schema, template_number):
             blocks, sources = placer.section_content(node, template_number)
             section["status"] = "populated"

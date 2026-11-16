@@ -12,6 +12,7 @@ from docx.oxml.ns import qn
 
 from converter.cli import DEFAULT_TEMPLATE
 from converter.parts import tag_collection_parts
+from converter.restructure import NO_CONTENT_PLACEHOLDER
 from converter.place import Placer, move_intervention_tables, place_node
 from converter.model import Paragraph, Span
 from converter.render.docx import (
@@ -218,6 +219,20 @@ class HeldContentTests(unittest.TestCase):
         self.assertEqual(len(held), 1)
         self.assertEqual(held[0]["subsections"], [])
         self.assertEqual(protocol["sections"]["7"]["subsections"]["7.2"]["status"], "populated")
+
+
+class NoSourceContentTests(unittest.TestCase):
+    schema = load_schema()
+
+    def test_a_node_holding_only_the_no_content_marker_leaves_its_section_missing(self):
+        protocol = minimal_instance(self.schema)
+        marker = Paragraph([Span(NO_CONTENT_PLACEHOLDER, False, False, False, 0)])
+        chapter = outline_node("7", "Discontinuation", [], [outline_node("7.2", "Withdrawal from the Trial", [marker])])
+        with tempfile.TemporaryDirectory() as folder:
+            place_node(protocol, self.schema, Placer(Path(folder), {}), chapter, None)
+        withdrawal = protocol["sections"]["7"]["subsections"]["7.2"]
+        self.assertEqual(withdrawal["status"], "missing")
+        self.assertEqual(withdrawal["content"], [])
 
 
 class InterventionTableTests(unittest.TestCase):
