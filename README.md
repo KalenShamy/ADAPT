@@ -22,6 +22,7 @@ Options:
 
 - `--llm cli|codex|api` picks the backend (default `codex`); `--model` overrides its model.
 - `--skip-generate` stops after the pre-LLM document and makes no LLM calls.
+- `--skip-review` skips the LLM check of sections copied from v010. That check compares each one to what ICH M11 requires and adds missing content to `<name>.docx` as yellow-highlighted paragraphs after the block they follow. Keep a suggestion by removing the highlight, or delete it; copied text is never changed. `--skip-generate` also skips it.
 - `--no-fhir` skips `<name>.fhir.json`, which is otherwise written from the generated JSON next to the docx (never written with `--skip-generate`).
 - `--dump-context` writes `<name>.context.json`: each section's M11 format and the source content chosen for it.
 - `--validate-m11` checks the final docx against the ICH M11 rules (`tools/validate_m11.py`, Python 3.12). The full report goes to `<name>.m11.txt` and a summary to `<name>.report.txt`.

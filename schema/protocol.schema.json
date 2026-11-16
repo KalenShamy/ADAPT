@@ -7978,6 +7978,12 @@
             "$ref": "#/$defs/AdditionalSubsection"
           }
         },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
+        },
         "subsections": {
           "type": "object",
           "properties": {
@@ -8144,6 +8150,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -8475,6 +8487,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -8533,6 +8551,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -8593,6 +8617,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -8651,6 +8681,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -8711,6 +8747,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -8767,6 +8809,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "objective_analyses": {
@@ -8873,6 +8921,12 @@
             "$ref": "#/$defs/AdditionalSubsection"
           }
         },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
+        },
         "objective_analyses": {
           "type": "array",
           "items": {
@@ -8976,6 +9030,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -9035,6 +9095,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -9093,6 +9159,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -9244,6 +9316,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -9302,6 +9380,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -9362,6 +9446,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -9418,6 +9508,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -9769,6 +9865,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -9827,6 +9929,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -9887,6 +9995,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -9945,6 +10059,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -10046,6 +10166,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -10104,6 +10230,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -10216,6 +10348,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -10276,6 +10414,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -10334,6 +10478,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -10446,6 +10596,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -10506,6 +10662,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -10564,6 +10726,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -10624,6 +10792,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -10682,6 +10856,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -10742,6 +10922,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -10801,6 +10987,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -10859,6 +11051,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -11010,6 +11208,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -11069,6 +11273,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -11125,6 +11335,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -11307,6 +11523,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -11365,6 +11587,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "fields": {
@@ -11430,6 +11658,12 @@
             "$ref": "#/$defs/AdditionalSubsection"
           }
         },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
+        },
         "fields": {
           "$ref": "#/$defs/Fields_12_3"
         }
@@ -11493,6 +11727,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -11551,6 +11791,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -11611,6 +11857,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -11667,6 +11919,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -11819,6 +12077,12 @@
             "$ref": "#/$defs/AdditionalSubsection"
           }
         },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
+        },
         "fields": {
           "$ref": "#/$defs/Fields_1_1_1"
         }
@@ -11880,6 +12144,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "fields": {
@@ -11944,6 +12214,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -12003,6 +12279,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -12059,6 +12341,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -12211,6 +12499,12 @@
             "$ref": "#/$defs/AdditionalSubsection"
           }
         },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
+        },
         "subsections": {
           "type": "object",
           "properties": {
@@ -12360,6 +12654,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -12419,6 +12719,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -12477,6 +12783,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -12600,6 +12912,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -12659,6 +12977,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -12720,6 +13044,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -12776,6 +13106,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -12946,6 +13282,12 @@
             "$ref": "#/$defs/AdditionalSubsection"
           }
         },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
+        },
         "objectives": {
           "type": "array",
           "items": {
@@ -13048,6 +13390,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "objectives": {
@@ -13153,6 +13501,12 @@
             "$ref": "#/$defs/AdditionalSubsection"
           }
         },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
+        },
         "objectives": {
           "type": "array",
           "items": {
@@ -13253,6 +13607,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -13465,6 +13825,12 @@
             "$ref": "#/$defs/AdditionalSubsection"
           }
         },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
+        },
         "subsections": {
           "type": "object",
           "properties": {
@@ -13564,6 +13930,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -13622,6 +13994,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -13789,6 +14167,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -13848,6 +14232,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -13909,6 +14299,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -13968,6 +14364,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -14029,6 +14431,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -14088,6 +14496,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -14149,6 +14563,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -14207,6 +14627,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -14267,6 +14693,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -14326,6 +14758,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -14382,6 +14820,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -14644,6 +15088,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -14702,6 +15152,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "fields": {
@@ -14767,6 +15223,12 @@
             "$ref": "#/$defs/AdditionalSubsection"
           }
         },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
+        },
         "fields": {
           "$ref": "#/$defs/Fields_5_3"
         }
@@ -14826,6 +15288,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -14977,6 +15445,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -15036,6 +15510,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -15094,6 +15574,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -15228,6 +15714,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -15287,6 +15779,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -15348,6 +15846,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -15408,6 +15912,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -15467,6 +15977,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -15525,6 +16041,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -15586,6 +16108,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -15644,6 +16172,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -15960,6 +16494,12 @@
             "$ref": "#/$defs/AdditionalSubsection"
           }
         },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
+        },
         "subsections": {
           "type": "object",
           "properties": {
@@ -16057,6 +16597,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -16169,6 +16715,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -16228,6 +16780,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -16289,6 +16847,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -16348,6 +16912,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -16406,6 +16976,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -16507,6 +17083,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -16565,6 +17147,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -16625,6 +17213,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -16681,6 +17275,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -16852,6 +17452,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -16910,6 +17516,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -16970,6 +17582,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -17026,6 +17644,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -17190,6 +17814,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -17249,6 +17879,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -17310,6 +17946,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -17370,6 +18012,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -17429,6 +18077,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -17487,6 +18141,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -17610,6 +18270,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -17669,6 +18335,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -17730,6 +18402,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -17786,6 +18464,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -17954,6 +18638,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -18126,6 +18816,12 @@
             "$ref": "#/$defs/AdditionalSubsection"
           }
         },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
+        },
         "subsections": {
           "type": "object",
           "properties": {
@@ -18275,6 +18971,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -18333,6 +19035,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -18393,6 +19101,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -18451,6 +19165,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -18582,6 +19302,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -18640,6 +19366,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -18700,6 +19432,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -18756,6 +19494,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -19027,6 +19771,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -19085,6 +19835,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -19145,6 +19901,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -19203,6 +19965,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -19359,6 +20127,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -19418,6 +20192,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -19479,6 +20259,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -19538,6 +20324,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -19599,6 +20391,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -19659,6 +20457,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -19718,6 +20522,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -19774,6 +20584,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -19936,6 +20752,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -19994,6 +20816,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -20055,6 +20883,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -20113,6 +20947,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -20173,6 +21013,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -20231,6 +21077,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -20421,6 +21273,12 @@
             "$ref": "#/$defs/AdditionalSubsection"
           }
         },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
+        },
         "subsections": {
           "type": "object",
           "properties": {
@@ -20590,6 +21448,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -20649,6 +21513,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -20707,6 +21577,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -20807,6 +21683,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -20978,6 +21860,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -21036,6 +21924,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -21096,6 +21990,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -21154,6 +22054,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -21370,6 +22276,12 @@
             "$ref": "#/$defs/AdditionalSubsection"
           }
         },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
+        },
         "subsections": {
           "type": "object",
           "properties": {
@@ -21468,6 +22380,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -21526,6 +22444,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -21676,6 +22600,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -21733,6 +22663,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -21792,6 +22728,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -21943,6 +22885,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -22001,6 +22949,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -22061,6 +23015,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -22120,6 +23080,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -22176,6 +23142,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         },
         "subsections": {
@@ -22288,6 +23260,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -22348,6 +23326,12 @@
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
           }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
+          }
         }
       },
       "required": [
@@ -22406,6 +23390,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/AdditionalSubsection"
+          }
+        },
+        "suggested_insertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SuggestedInsertion"
           }
         }
       },
@@ -22689,6 +23679,33 @@
           "custody"
         ]
       }
+    },
+    "SuggestedInsertion": {
+      "type": "object",
+      "properties": {
+        "after_block": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "custody": {
+          "$ref": "#/$defs/Custody"
+        }
+      },
+      "required": [
+        "after_block",
+        "text",
+        "requirement",
+        "custody"
+      ],
+      "additionalProperties": false
     },
     "Table": {
       "type": "object",

@@ -12,6 +12,7 @@ from converter.generate.client import DEFAULT_BACKEND, make_client
 from converter.generate.context import all_section_contexts
 from converter.generate.fields import extract_structured_fields
 from converter.generate.fill import generate_missing
+from converter.generate.review import review_copied_sections
 from converter.generate.table_titles import title_untitled_tables
 from converter.paths import DEFAULT_CROSSWALK, REPO_ROOT, RESOURCES_DIR
 from converter.omit import omit_empty_optional
@@ -95,7 +96,7 @@ def run_docx_validators(docx: Path, validators: dict[str, Path]) -> list[str]:
 
 def convert_file(source_path: Path, out_dir: Path, template: Path, crosswalk_path: Path,
                  backend: str | None, model: str | None, dump_context: bool = False,
-                 validators: dict[str, Path] | None = None, fhir: bool = True,
+                 validators: dict[str, Path] | None = None, fhir: bool = True, review: bool = True,
                  progress: ProgressCallback = no_progress) -> list[str]:
     out_dir.mkdir(parents=True, exist_ok=True)
     name = source_path.stem
@@ -127,6 +128,9 @@ def convert_file(source_path: Path, out_dir: Path, template: Path, crosswalk_pat
         generated = extract_structured_fields(generated, client, schema, schema_errors, progress)
         progress("Titling untitled tables")
         title_untitled_tables(generated, client, progress)
+        if review:
+            progress("Reviewing sections copied from v010")
+            generated = review_copied_sections(generated, client, schema_errors, progress)
         progress("Omitting empty optional sections")
         omit_empty_optional(generated, schema)
         require_valid(generated, "generated")
@@ -156,6 +160,8 @@ def main() -> None:
     parser.add_argument("--skip-generate", action="store_true", help="stop after the pre-LLM docx")
     parser.add_argument("--no-fhir", action="store_true",
                         help="skip <name>.fhir.json, the FHIR document Bundle built from the generated JSON")
+    parser.add_argument("--skip-review", action="store_true",
+                        help="skip the LLM check of v010-copied sections against M11 (suggested text in yellow highlight in the docx)")
     parser.add_argument("--quiet", action="store_true", help="do not print progress to stderr")
     parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE)
     parser.add_argument("--crosswalk", type=Path, default=DEFAULT_CROSSWALK)
@@ -173,7 +179,7 @@ def main() -> None:
         if path.suffix.lower() not in SUPPORTED_SUFFIXES:
             raise SystemExit(f"{path}: unsupported input type {path.suffix!r}; expected .pdf or .docx")
         for line in convert_file(path, args.out_dir, args.template, args.crosswalk, backend, args.model,
-                                 args.dump_context, validators, not args.no_fhir,
+                                 args.dump_context, validators, not args.no_fhir, not args.skip_review,
                                  progress):
             print(line)
 

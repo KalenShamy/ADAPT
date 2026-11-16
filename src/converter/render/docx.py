@@ -214,6 +214,7 @@ class DocxRenderer:
             return
         number = section.get("number") or ""
         content = section.get("content", [])
+        suggestions = self.suggestions_by_block(section)
         landscape = self.landscape_blocks(content)
         self.start_with_orientation_of(content, landscape)
         if sub_label:
@@ -235,6 +236,9 @@ class DocxRenderer:
         else:
             for block in content:
                 self.block(block, landscape[id(block)])
+                self.write_suggestions(suggestions.pop(id(block), []))
+        for leftover in suggestions.values():  # their block was replaced by fixed text or written by collection_parts
+            self.write_suggestions(leftover)
         if number in CLOSING_TEXT:
             self.writer.paragraph(self.writer.styles["body"], text=CLOSING_TEXT[number])
         for criterion in fields.get("criteria", []):
@@ -247,6 +251,18 @@ class DocxRenderer:
             self.additional(extra, level + 1)
         if number == UNPLACED_APPENDIX_PARENT:
             self.unplaced_appendix(level + 1)
+
+    def suggestions_by_block(self, section: JsonObject) -> dict[int, list[JsonObject]]:
+        """The section's suggested insertions, keyed by id() of the content block each goes after."""
+        content = section.get("content", [])
+        by_block: dict[int, list[JsonObject]] = {}
+        for suggestion in section.get("suggested_insertions", []):
+            by_block.setdefault(id(content[suggestion["after_block"]]), []).append(suggestion)
+        return by_block
+
+    def write_suggestions(self, suggestions: list[JsonObject]) -> None:
+        for suggestion in suggestions:
+            self.writer.highlighted_paragraph(self.writer.styles["body"], suggestion["text"])
 
     def collection_parts(self, content: list[JsonObject], children: list[JsonObject],
                          landscape: dict[int, bool]) -> None:

@@ -227,6 +227,22 @@ def strict_object(properties: JsonObject, required: list[str] | None = None) -> 
     }
 
 
+def suggested_insertion_def() -> JsonObject:
+    definition = strict_object(
+        {
+            "after_block": {"type": "integer", "minimum": 0},
+            "text": {"type": "string", "minLength": 1},
+            "requirement": {"type": "string", "minLength": 1},
+            "custody": ref("Custody"),
+        }
+    )
+    definition["description"] = (
+        "Text an LLM proposes to add because the M11 format for the section requires it. It is shown as a "
+        "yellow-highlighted paragraph after content[after_block]; the copied v10 content is never changed."
+    )
+    return definition
+
+
 def array_of(items: JsonObject, **extra: Json) -> JsonObject:
     return {"type": "array", "items": items, **extra}
 
@@ -1626,6 +1642,7 @@ class SectionBuilder:
             "custody": ref("Custody"),
             "content": array_of(ref("Block")),
             "additional_subsections": array_of(ref("AdditionalSubsection")),
+            "suggested_insertions": array_of(ref("SuggestedInsertion")),
         }
         if children:
             properties["subsections"] = strict_object(
@@ -1644,7 +1661,7 @@ class SectionBuilder:
                     ref(f"ObjectiveAnalysis_{analysis_key.replace('.', '_')}"),
                     **primary_min_items(kind),
                 )
-        definition = strict_object(properties)
+        definition = strict_object(properties, [name for name in properties if name != "suggested_insertions"])
         definition["allOf"] = [ref("SectionStatusRules")]
         if children:
             definition["allOf"] += self.omission_rules(children)
@@ -1904,6 +1921,7 @@ def build_schema() -> JsonObject:
     defs["SectionStatus"] = section_status_def()
     defs["SectionStatusRules"] = section_status_rules_def()
     defs["AdditionalSubsection"] = additional_subsection_def()
+    defs["SuggestedInsertion"] = suggested_insertion_def()
     defs.update(sections.build())
     defs.update(objectives.build())
     defs["AmendmentChange"] = fields.amendment_change_def()

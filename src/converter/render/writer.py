@@ -6,7 +6,7 @@ import io
 import statistics
 
 import docx
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
 from docx.image.image import Image
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -101,6 +101,18 @@ class Writer:
             add_text_run(p, text, converter_text)
         for s in spans or []:
             self.add_run(p, s)
+        return p
+
+    def highlighted_paragraph(self, style, text):
+        """A paragraph of yellow-highlighted text, with [bracketed placeholders] also in red."""
+        p = self.paragraph(style)
+        for part in BRACKET_SPAN.split(text):
+            if not part:
+                continue
+            run = p.add_run(part)
+            run.font.highlight_color = WD_COLOR_INDEX.YELLOW
+            if BRACKET_SPAN.fullmatch(part):
+                run.font.color.rgb = BRACKET_COLOR
         return p
 
     @staticmethod
