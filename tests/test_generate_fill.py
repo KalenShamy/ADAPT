@@ -112,6 +112,12 @@ class FillTests(unittest.TestCase):
         self.assertEqual(len(client.prompts), 2)
         self.assertIn("failed 1", result["processing_log"][-1]["summary"])
 
+    def test_a_failed_draft_is_marked_for_human_authorship(self):
+        client = FakeClient([LlmError("boom"), LlmError("boom")])
+        section = generate_missing(make_protocol(), client)["sections"]["4"]["subsections"]["4.2.4"]
+        self.assertEqual(section["status"], "missing")
+        self.assertEqual(section["custody"]["confidence"], "none")
+
     def test_no_basis_leaves_the_section_empty_with_no_confidence(self):
         client = FakeClient([json.dumps({"status": "no_basis", "paragraphs": [], "confidence": "very_low"})])
         result = generate_missing(make_protocol(), client)

@@ -127,6 +127,7 @@ def generate_missing(
                               [str(child["title"]) for child in populated_subsections(section)])
         drafted = try_fill(section, prompt, client, (lambda: validate(result)) if validate else None)
         if not drafted:
+            leave_for_author(section, client)
             failed.append(number)
         elif section["custody"]["confidence"] == NO_BASIS_CONFIDENCE:
             no_basis.append(number)
@@ -136,6 +137,12 @@ def generate_missing(
                  f"drafted {len(filled)} section(s): {', '.join(filled) or 'none'}; "
                  f"no basis {count_and_names(no_basis)}; failed {count_and_names(failed)}")
     return result
+
+
+def leave_for_author(section: JsonObject, client: LlmClient) -> None:
+    """A section the model could not draft is marked like a no_basis one, so it reads "human authorship required"."""
+    section["content"] = []
+    section["custody"] = llm_custody(client, NO_BASIS_CONFIDENCE)
 
 
 def try_fill(section: JsonObject, prompt: str, client: LlmClient, validate: Callable[[], list[str]] | None) -> bool:

@@ -56,13 +56,6 @@ class ValidationFailed(RuntimeError):
     pass
 
 
-def crosswalk_targets(crosswalk: dict) -> frozenset[str]:
-    """v011 section numbers that some v010 section maps to."""
-    return frozenset(
-        number for row in crosswalk.values() for number in [row.target, *row.also] if number
-    )
-
-
 def require_valid(protocol: dict[str, object], stage: str) -> None:
     errors, _ = validate_document(protocol)
     if errors:
@@ -123,8 +116,7 @@ def convert_file(source_path: Path, out_dir: Path, template: Path, crosswalk_pat
     if backend is not None:
         client = make_client(backend, model)
         progress("Drafting missing sections")
-        generated = generate_missing(protocol, client, schema_errors, schema, crosswalk_targets(crosswalk),
-                                     progress)
+        generated = generate_missing(protocol, client, schema_errors, schema, progress=progress)
         progress("Extracting structured fields")
         generated = extract_structured_fields(generated, client, schema, schema_errors, progress)
         progress("Titling untitled tables")
