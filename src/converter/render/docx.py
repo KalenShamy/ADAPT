@@ -17,6 +17,7 @@ from converter.protocol_fields import (
 from converter.render.renumber import (
     displayed_numbers, is_sub_label, ordered_children, renumber_blocks, renumber_text,
 )
+from converter.heading_text import blank_by_spec
 from converter.model import Figure, JsonObject, PageMark, Table, advance
 from converter.render.writer import BRACKET_COLOR, BRACKET_SPAN, MISSING_FIELD_VALUE, Writer, write_block, write_title_page
 from converter.title_fields import amendment_state
@@ -227,7 +228,8 @@ class DocxRenderer:
         content = self.fixed_text(number, content, fields)
         # 3.2, 3.3 and 10.5 stay not_applicable until their items are generated, even with source text held under them
         holds_source_text = status == "not_applicable" and bool(section.get("additional_subsections"))
-        if number != PRIOR_AMENDMENTS_SECTION and not holds_source_text:  # 12.3's M11 statement always fills it
+        # 12.3's M11 statement always fills it; a section M11 leaves without text gets no placeholder
+        if number != PRIOR_AMENDMENTS_SECTION and not holds_source_text and not blank_by_spec(section):
             self.status_text(status, content, section.get("custody"))
         children = ordered_children(section)
         if number == COLLECTION_SECTION_NUMBER:

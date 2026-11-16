@@ -55,6 +55,18 @@ def elements_by_section() -> dict[str, list[JsonObject]]:
     return result
 
 
+SUBHEADING_CONDITION = re.compile(r"subheadings", re.IGNORECASE)
+
+
+@cache
+def text_only_without_subheadings() -> frozenset[str]:
+    """Sections whose own text M11 makes conditional on not using the optional Level 3 subheadings (4.2, 5.5, 11.2)."""
+    return frozenset(
+        number for number, elements in elements_by_section().items()
+        if any(SUBHEADING_CONDITION.search(str(element["conformance"].get("condition") or "")) for element in elements)
+    )
+
+
 def section_guidance(number: str) -> list[str]:
     """The M11 spec's wording wins; the CPT key instructions are the fallback for sections the spec has no text for."""
     if number in m11_guidance():

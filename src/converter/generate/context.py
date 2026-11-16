@@ -19,7 +19,9 @@ from pathlib import Path
 
 from converter.model import JsonObject, merge_sources
 from converter.paths import DEFAULT_CROSSWALK, SCHEMA_DIR
-from converter.generate.guidance import REPEAT_PART, format_lines, section_format, template_key, template_sections
+from converter.generate.guidance import (
+    REPEAT_PART, format_lines, section_format, template_key, template_sections, text_only_without_subheadings,
+)
 from converter.restructure import load_crosswalk
 
 
@@ -183,7 +185,12 @@ class SourceIndex:
         current: str | None = number
         while current and not self.directly_in(current):
             current = parent_number(current)
-        return self.directly_in(current)[:PARENT_LEAD_IN_BLOCKS] if current else []
+        if not current:
+            return []
+        # such a section's own text is dropped once its subheadings are written (converter.heading_text), so they get all of it
+        drops_text = current in text_only_without_subheadings() or section_format(current).heading_only
+        keep = None if drops_text else PARENT_LEAD_IN_BLOCKS
+        return self.directly_in(current)[:keep]
 
     def referenced(self, key: str) -> list[Unit]:
         """What a cross-reference to `key` brings in. A section's own text when it has some, so "align with

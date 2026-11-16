@@ -7,7 +7,7 @@ from collections.abc import Callable, Iterator
 from converter.model import JsonObject, now_iso
 from converter.generate.client import LlmClient, LlmError
 from converter.generate.context import SourceIndex, section_context
-from converter.generate.guidance import format_lines, section_format, style_example
+from converter.generate.guidance import format_lines, section_format, style_example, text_only_without_subheadings
 from converter.generate.prompts import MAX_DRAFT_WORDS, build_prompt, parse_response
 from converter.progress import ProgressCallback, no_progress, report_step
 from converter.protocol_fields import CONFIDENCE_LEVELS, LOW_CONFIDENCE, NO_BASIS_CONFIDENCE
@@ -50,6 +50,7 @@ def missing_sections(
         section for key, section in walk_keyed_sections(sections)
         if section.get("status") == "missing"
         and (key.split("#")[0] not in has_v10_source or populated_subsections(section))
+        and not (populated_subsections(section) and key in text_only_without_subheadings())
         and (schema is None or "populated" in allowed_statuses(schema, key))
     ]
 

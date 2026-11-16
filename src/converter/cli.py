@@ -13,6 +13,7 @@ from converter.generate.context import all_section_contexts
 from converter.generate.fields import extract_structured_fields
 from converter.generate.fill import generate_missing
 from converter.generate.review import review_copied_sections
+from converter.heading_text import drop_text_above_subsections
 from converter.generate.table_titles import title_untitled_tables
 from converter.paths import DEFAULT_CROSSWALK, REPO_ROOT, RESOURCES_DIR
 from converter.omit import omit_empty_optional
@@ -128,6 +129,7 @@ def convert_file(source_path: Path, out_dir: Path, template: Path, crosswalk_pat
         generated = extract_structured_fields(generated, client, schema, schema_errors, progress)
         progress("Titling untitled tables")
         title_untitled_tables(generated, client, progress)
+        drop_text_above_subsections(generated)
         if review:
             progress("Reviewing sections copied from v010")
             generated = review_copied_sections(generated, client, schema_errors, progress)
