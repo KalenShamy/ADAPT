@@ -1,5 +1,6 @@
 """Write the document model to a .docx on the CPT template with python-docx, including the v011 title page."""
 
+import re
 import copy
 import io
 import statistics
@@ -9,7 +10,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.image.image import Image
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Pt
+from docx.shared import Pt, RGBColor
 
 from converter.model import (
     DEFAULT_TABLE_FONT_SIZE, STYLE_NAMES, TWIPS_PER_PT, Figure, FrontHeading, Paragraph, Redaction, Subheading, Table,
@@ -21,6 +22,8 @@ CELL_BULLET_INDENT_PT = 8.0  # the template bullet indent would leave narrow tab
 TABLE_PAGE_HEIGHT_SHARE = 0.84  # a one-page table may fill this much of the text height; the rest holds its caption and rows that wrap taller than the source
 SCANNED_PAGE_VERTICAL_ALLOWANCE = 18.0  # pt for the image paragraph's spacing and baseline
 TOC_DEPTH = 4
+BRACKET_COLOR = RGBColor(0xC0, 0x00, 0x00)  # placeholders the reviewer must fill
+BRACKET_SPAN = re.compile(r"(\[[^\]]*\])")
 
 CPT_TITLE_LABELS = {
     "v011": {
@@ -90,12 +93,12 @@ class Writer:
 
     # -- low-level helpers
 
-    def paragraph(self, style, spans=None, text=None):
+    def paragraph(self, style, spans=None, text=None, converter_text=False):
         p = self.doc.add_paragraph(style=style)
         self.body.remove(p._p)
         self.final_sect.addprevious(p._p)
         if text is not None:
-            p.add_run(text)
+            add_text_run(p, text, converter_text)
         for s in spans or []:
             self.add_run(p, s)
         return p
@@ -295,7 +298,7 @@ class Writer:
         for row_index, (row, texts) in enumerate(zip(t.rows, rows)):
             for column, (cell, text) in enumerate(zip(row.cells, texts)):
                 cell.paragraphs[0].style = self.doc.styles[self.styles["table_text"]]
-                cell.paragraphs[0].add_run(text)
+                add_text_run(cell.paragraphs[0], text, converter_text=fill is not None)
                 is_body = row_index > 0 or not header
                 if fill and is_body and (fill_columns is None or column in fill_columns):
                     shade_cell(cell, fill)
@@ -401,6 +404,21 @@ def set_cell_margins(table, horizontal_pt, vertical_pt):
         el.set(qn("w:type"), "dxa")
         margins.append(el)
     table._tbl.tblPr.append(margins)
+
+
+def add_text_run(paragraph, text, converter_text=False):
+    """Add `text`; red when it is the missing-value marker, or, for text the converter or an LLM wrote
+    (`converter_text`), in each [bracketed] placeholder. Source text keeps its own brackets, such as citations."""
+    if not converter_text:
+        run = paragraph.add_run(text)
+        if text == MISSING_FIELD_VALUE:
+            run.font.color.rgb = BRACKET_COLOR
+        return
+    for part in BRACKET_SPAN.split(text):
+        if part:
+            run = paragraph.add_run(part)
+            if BRACKET_SPAN.fullmatch(part):
+                run.font.color.rgb = BRACKET_COLOR
 
 
 def shade_cell(cell, hex_fill):

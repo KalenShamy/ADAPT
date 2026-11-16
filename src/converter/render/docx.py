@@ -18,7 +18,7 @@ from converter.render.renumber import (
     displayed_numbers, is_sub_label, ordered_children, renumber_blocks, renumber_text,
 )
 from converter.model import Figure, JsonObject, PageMark, Table, advance
-from converter.render.writer import MISSING_FIELD_VALUE, Writer, write_block, write_title_page
+from converter.render.writer import BRACKET_COLOR, BRACKET_SPAN, MISSING_FIELD_VALUE, Writer, write_block, write_title_page
 from converter.title_fields import amendment_state
 
 
@@ -28,8 +28,6 @@ LOW_CONFIDENCE_TEXT_COLOR = RGBColor(0xFF, 0xFF, 0xFF)
 NO_BASIS_NOTE = "[AI draft failed. Human authorship required]"
 AI_TABLE_FILL = "FFFF00"  # Word's yellow highlight, so generated table cells match highlighted generated text
 VALUE_COLUMN = (1,)  # label/value tables: column 0 holds the fixed M11 labels
-BRACKET_COLOR = RGBColor(0xC0, 0x00, 0x00)
-BRACKET_SPAN = re.compile(r"(\[[^\]]*\])")
 UNSPLIT_TEXT = "[Not separated in the source protocol; see the section text below]"
 
 CLOSING_TEXT = {
@@ -522,13 +520,16 @@ class DocxRenderer:
         return flags
 
     def plain_block(self, block: JsonObject, fill: str | None = None) -> None:
+        """`fill` is set for AI blocks: their [placeholders] are red, while source text keeps its own brackets."""
         if block["type"] == "table":
             self.source_table_caption(block)
             self.writer.simple_table([[self.renumbered(cell) for cell in row] for row in block["rows"]], fill=fill)
         elif block["type"] == "heading":
-            self.writer.paragraph(self.writer.styles["field_label"], text=self.renumbered(block["text"]))
+            self.writer.paragraph(self.writer.styles["field_label"], text=self.renumbered(block["text"]),
+                                  converter_text=fill is not None)
         else:
-            self.writer.paragraph(self.writer.styles["body"], text=self.renumbered(block["text"]))
+            self.writer.paragraph(self.writer.styles["body"], text=self.renumbered(block["text"]),
+                                  converter_text=fill is not None)
 
     def renumbered(self, text: str) -> str:
         return renumber_text(text, self.shifted_numbers)
