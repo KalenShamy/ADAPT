@@ -14,6 +14,7 @@ from converter.generate.context import SourceIndex, section_context
 from converter.generate.fill import NO_BASIS, count_and_names, log_llm_step, restore
 from converter.generate.guidance import format_lines, section_format
 from converter.generate.prompts import parse_response
+from converter.progress import ProgressCallback, no_progress, report_step
 from converter.protocol_fields import CONFIDENCE_LEVELS, HIGH_CONFIDENCE, NO_BASIS_CONFIDENCE, VERY_LOW
 from converter.title_page import render_values
 from converter.title_fields import amendment_state
@@ -728,17 +729,26 @@ def is_amendment(protocol: JsonObject) -> bool:
 
 
 def extract_structured_fields(protocol: JsonObject, client: LlmClient, schema: JsonObject,
-                              validate: Validator) -> JsonObject:
+                              validate: Validator, progress: ProgressCallback = no_progress) -> JsonObject:
     result = protocol
-    for extraction in structured_extractions(schema):
+    extractions = structured_extractions(schema)
+    whole_protocol_steps = {
+        "country_regions": lambda current: extract_country_regions(current, client, schema, validate),
+        "objectives": lambda current: extract_objectives(current, client, schema, validate),
+        "summary_rows": lambda current: fill_summary_rows(current, client, validate),
+        "analyses": lambda current: extract_analyses(current, client, schema, validate),
+    }
+    total = len(extractions) + len(whole_protocol_steps)
+    for position, extraction in enumerate(extractions, start=1):
+        report_step(progress, "fields", position, total, extraction.label)
         # an original protocol has no current amendment; asking would only produce guessed details
         if extraction.section == AMENDMENT_DETAILS and not is_amendment(result):
             continue
         result = extract(result, client, schema, validate, extraction)
-    result = extract_country_regions(result, client, schema, validate)
-    result = extract_objectives(result, client, schema, validate)
-    result = fill_summary_rows(result, client, validate)
-    return extract_analyses(result, client, schema, validate)
+    for position, (label, step) in enumerate(whole_protocol_steps.items(), start=len(extractions) + 1):
+        report_step(progress, "fields", position, total, label)
+        result = step(result)
+    return result
 
 
 # ---------------------------------------------------------------- 12.2 country and region requirements

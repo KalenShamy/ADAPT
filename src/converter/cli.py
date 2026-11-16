@@ -16,6 +16,7 @@ from converter.generate.table_titles import title_untitled_tables
 from converter.paths import DEFAULT_CROSSWALK, REPO_ROOT, RESOURCES_DIR
 from converter.omit import omit_empty_optional
 from converter.place import place_document
+from converter.progress import ProgressCallback, StreamProgress, no_progress
 from converter.render.docx import render_docx
 from converter.validate import load_schema, validate_document
 from converter.restructure import load_crosswalk, template_outline
@@ -94,13 +95,16 @@ def run_docx_validators(docx: Path, validators: dict[str, Path]) -> list[str]:
 
 def convert_file(source_path: Path, out_dir: Path, template: Path, crosswalk_path: Path,
                  backend: str | None, model: str | None, dump_context: bool = False,
-                 validators: dict[str, Path] | None = None, fhir: bool = True) -> list[str]:
+                 validators: dict[str, Path] | None = None, fhir: bool = True,
+                 progress: ProgressCallback = no_progress) -> list[str]:
     out_dir.mkdir(parents=True, exist_ok=True)
     name = source_path.stem
     assets_dir = out_dir / f"{name}.assets"
     schema = load_schema()
     crosswalk = load_crosswalk(crosswalk_path)
+    progress(f"Loading {source_path.name}")
     source = load_source(source_path)
+    progress("Placing source content into the v011 sections")
     protocol, layout, report = place_document(
         source, source_path, schema, crosswalk, template_outline(template),
         assets_dir, str(template.relative_to(REPO_ROOT)),
@@ -108,6 +112,7 @@ def convert_file(source_path: Path, out_dir: Path, template: Path, crosswalk_pat
     require_valid(protocol, "placed")
     write_json(out_dir / f"{name}.json", protocol)
     write_json(out_dir / f"{name}.layout.json", layout)
+    progress("Rendering the pre-LLM docx")
     render_docx(protocol, layout, assets_dir, template, out_dir / f"{name}.pre-llm.docx", name)
     if dump_context:
         write_json(out_dir / f"{name}.context.json", all_section_contexts(protocol))
@@ -115,19 +120,27 @@ def convert_file(source_path: Path, out_dir: Path, template: Path, crosswalk_pat
              *(f"docx: {note}" for note in getattr(source, "notes", []))]
     if backend is not None:
         client = make_client(backend, model)
-        generated = generate_missing(protocol, client, schema_errors, schema, crosswalk_targets(crosswalk))
-        generated = extract_structured_fields(generated, client, schema, schema_errors)
-        title_untitled_tables(generated, client)
+        progress("Drafting missing sections")
+        generated = generate_missing(protocol, client, schema_errors, schema, crosswalk_targets(crosswalk),
+                                     progress)
+        progress("Extracting structured fields")
+        generated = extract_structured_fields(generated, client, schema, schema_errors, progress)
+        progress("Titling untitled tables")
+        title_untitled_tables(generated, client, progress)
+        progress("Omitting empty optional sections")
         omit_empty_optional(generated, schema)
         require_valid(generated, "generated")
         write_json(out_dir / f"{name}.generated.json", generated)
+        progress("Rendering the final docx")
         render_docx(generated, layout, assets_dir, template, out_dir / f"{name}.docx", name)
         lines.extend(entry["summary"] for entry in generated["processing_log"][-LOG_LINES_SHOWN:])
         if fhir:
+            progress("Exporting FHIR")
             exported = export_fhir(generated, layout, assets_dir)
             write_json(out_dir / f"{name}.fhir.json", exported.bundle)
             lines.extend(exported.notes)
     if validators:
+        progress("Running docx validators")
         final_docx = out_dir / f"{name}.docx" if backend is not None else out_dir / f"{name}.pre-llm.docx"
         lines.extend(run_docx_validators(final_docx, validators))
     (out_dir / f"{name}.report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -143,6 +156,7 @@ def main() -> None:
     parser.add_argument("--skip-generate", action="store_true", help="stop after the pre-LLM docx")
     parser.add_argument("--no-fhir", action="store_true",
                         help="skip <name>.fhir.json, the FHIR document Bundle built from the generated JSON")
+    parser.add_argument("--quiet", action="store_true", help="do not print progress to stderr")
     parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE)
     parser.add_argument("--crosswalk", type=Path, default=DEFAULT_CROSSWALK)
     parser.add_argument("--dump-context", action="store_true",
@@ -154,11 +168,13 @@ def main() -> None:
     args = parser.parse_args()
     backend = None if args.skip_generate else args.llm
     validators = {label: TOOLS / script for flag, label, script in DOCX_VALIDATORS if getattr(args, flag)}
+    progress = no_progress if args.quiet else StreamProgress()
     for path in args.inputs:
         if path.suffix.lower() not in SUPPORTED_SUFFIXES:
             raise SystemExit(f"{path}: unsupported input type {path.suffix!r}; expected .pdf or .docx")
         for line in convert_file(path, args.out_dir, args.template, args.crosswalk, backend, args.model,
-                                 args.dump_context, validators, not args.no_fhir):
+                                 args.dump_context, validators, not args.no_fhir,
+                                 progress):
             print(line)
 
 

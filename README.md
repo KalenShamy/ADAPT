@@ -26,6 +26,7 @@ Options:
 - `--dump-context` writes `<name>.context.json`: each section's M11 format and the source content chosen for it.
 - `--validate-m11` checks the final docx against the ICH M11 rules (`tools/validate_m11.py`, Python 3.12). The full report goes to `<name>.m11.txt` and a summary to `<name>.report.txt`.
 - `--validate-cesharp` checks the final docx's CeSHarP structure by importing it to USDM and running the usdm4 rules (`tools/validate_cesharp.py`). The full report goes to `<name>.cesharp.txt`. With `--skip-generate` both validators check `<name>.pre-llm.docx`.
+- `--quiet` hides the progress messages (stage names, `[review] 12/87 <section>` counts and elapsed time) that go to stderr. The report lines on stdout are unchanged.
 - `--template` and `--crosswalk` override the defaults.
 
 Per input, in `--out-dir`:

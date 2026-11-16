@@ -7,6 +7,7 @@ from converter.model import JsonObject
 from converter.generate.client import LlmClient, LlmError
 from converter.generate.fill import log_llm_step
 from converter.generate.prompts import parse_response
+from converter.progress import ProgressCallback, no_progress, report_step
 from converter.place import SOURCE_TABLE_CAPTION, captioned_tables, is_table_block
 
 
@@ -29,11 +30,12 @@ TABLES:
 """
 
 
-def title_untitled_tables(protocol: JsonObject, client: LlmClient) -> None:
+def title_untitled_tables(protocol: JsonObject, client: LlmClient, progress: ProgressCallback = no_progress) -> None:
     """Set `title` on each table that has neither a source caption above it nor a title; one LLM call for all."""
     tables = untitled_tables(protocol)
     titled = 0
     if tables:
+        report_step(progress, "tables", 1, 1, f"naming {len(tables)} uncaptioned table(s)")
         prompt = INSTRUCTIONS + "\n".join(describe(str(number), *table) for number, table in enumerate(tables, 1))
         try:
             answer = parse_response(client.complete(prompt))

@@ -9,6 +9,7 @@ from converter.generate.client import LlmClient, LlmError
 from converter.generate.context import SourceIndex, section_context
 from converter.generate.guidance import format_lines, section_format, style_example
 from converter.generate.prompts import MAX_DRAFT_WORDS, build_prompt, parse_response
+from converter.progress import ProgressCallback, no_progress, report_step
 from converter.protocol_fields import CONFIDENCE_LEVELS, LOW_CONFIDENCE, NO_BASIS_CONFIDENCE
 
 type DocumentValidator = Callable[[JsonObject], list[str]]
@@ -109,13 +110,16 @@ def apply_draft(section: JsonObject, draft: JsonObject, client: LlmClient) -> No
 def generate_missing(
     protocol: JsonObject, client: LlmClient, validate: DocumentValidator | None = None,
     schema: JsonObject | None = None, has_v10_source: frozenset[str] = frozenset(),
+    progress: ProgressCallback = no_progress,
 ) -> JsonObject:
     """Return a copy of `protocol` with missing sections drafted. Failures leave the section missing and are logged."""
     result = copy.deepcopy(protocol)
     index = SourceIndex.build(result)
     filled, no_basis, failed = [], [], []
-    for section in missing_sections(result, schema, has_v10_source):
+    sections = missing_sections(result, schema, has_v10_source)
+    for position, section in enumerate(sections, start=1):
         number, title = str(section["number"] or section["title"]), str(section["title"])
+        report_step(progress, "generate", position, len(sections), f"{number} {title}")
         guidance = format_lines(section_format(number)) or [str(line) for line in section.get("x-guidance", [])]
         context = section_context(index, number, title)
         prompt = build_prompt(number, title, guidance, context.text, style_example(number),
