@@ -2,6 +2,16 @@
 
 Convert TransCelerate CPT v010 protocol PDFs or Word files into CPT v011 Word documents. Sections that v011 requires but v010 has no source for are drafted by an LLM from the protocol's own text and highlighted for review. Mapping uses `resources/research/crosswalk.tsv`.
 
+## Example output
+
+`examples/Demo-01234/` holds every output for a simulated Phase 3 lung cancer protocol (`Demo-01234_Protocol_CPT-v010-3-1`, a CPT v010 document). Open `Demo-01234_Protocol_CPT-v010-3-1.docx` for the v011 result.
+
+| Title page | AI-drafted table (page 45) |
+|---|---|
+| ![Title page of the converted v011 document](examples/Demo-01234/preview-title-page.png) | ![Section 6 interventions table drafted by the LLM, highlighted yellow](examples/Demo-01234/preview-ai-drafted-table.png) |
+
+Yellow highlight marks content the LLM drafted or extracted. Red text is a note for the author.
+
 ## Install
 
 ```sh
