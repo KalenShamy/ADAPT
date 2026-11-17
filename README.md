@@ -21,33 +21,38 @@ flowchart TB
         pdf["TransCelerate v010 protocol<br/><i>PDF or Word .docx</i>"]
     end
     subgraph REF["Reference material"]
+        direction TB
         cw["Crosswalk mapping"]
         m11["ICH M11<br/>template + spec"]
         term["Terminology<br/><i>NCIt · CDISC</i>"]
         ig["HL7 FHIR IG<br/><i>M11 → FHIR</i>"]
     end
-    subgraph S1["Step 1 · Deterministic, no AI"]
+    subgraph S1["Step 1 · Extract, no AI"]
+        direction LR
         ext["Extract<br/>text · tables · figures"] --> place["Place into<br/>v011 structure"]
         place --> json[("Protocol JSON<br/><i>each value tracks its source</i>")]
         json --> draft["v011 draft .docx<br/><i>gaps stay placeholders</i>"]
     end
     subgraph S2["Step 2 · AI drafting"]
+        direction LR
         prompts["Section prompts"] --> llm["LLM<br/><i>codex · claude · api</i>"]
         llm --> json2[("Updated JSON<br/><i>marked ai_generated</i>")]
     end
     subgraph S3["Step 3 · Outputs"]
+        direction TB
         docx["v011 protocol .docx<br/><i>AI text highlighted</i>"]
         fhir["FHIR Bundle<br/><i>rule-based, no AI</i>"]
         report["Report<br/><i>unmapped · drafted · failed</i>"]
     end
     subgraph CHK["Checks"]
+        direction TB
         schema["JSON Schema"]
         m11val["M11 docx validator"]
         fhirval["HL7 FHIR validator"]
         human{{"Human review"}}
     end
 
-    pdf --> ext
+    pdf --> S1
     S1 ==> S2
     S2 --> S3
     S3 --> CHK
