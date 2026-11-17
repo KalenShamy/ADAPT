@@ -2,6 +2,84 @@
 
 Convert TransCelerate CPT v010 protocol PDFs or Word files into CPT v011 Word documents. Sections that v011 requires but v010 has no source for are drafted by an LLM from the protocol's own text and highlighted for review. Mapping uses `resources/research/crosswalk.tsv`.
 
+## How it works
+
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#94a3b8"
+    lineColor: "#64748b"
+    clusterBkg: "#f8fafc"
+    clusterBorder: "#cbd5e1"
+    edgeLabelBackground: "#ffffff"
+---
+flowchart TB
+    subgraph IN["Input"]
+        pdf["TransCelerate v010 protocol<br/><i>PDF or Word .docx</i>"]
+    end
+    subgraph REF["Reference material"]
+        cw["Crosswalk mapping"]
+        m11["ICH M11<br/>template + spec"]
+        term["Terminology<br/><i>NCIt · CDISC</i>"]
+        ig["HL7 FHIR IG<br/><i>M11 → FHIR</i>"]
+    end
+    subgraph S1["Step 1 · Deterministic, no AI"]
+        ext["Extract<br/>text · tables · figures"] --> place["Place into<br/>v011 structure"]
+        place --> json[("Protocol JSON<br/><i>each value tracks its source</i>")]
+        json --> draft["v011 draft .docx<br/><i>gaps stay placeholders</i>"]
+    end
+    subgraph S2["Step 2 · AI drafting"]
+        prompts["Section prompts"] --> llm["LLM<br/><i>codex · claude · api</i>"]
+        llm --> json2[("Updated JSON<br/><i>marked ai_generated</i>")]
+    end
+    subgraph S3["Step 3 · Outputs"]
+        docx["v011 protocol .docx<br/><i>AI text highlighted</i>"]
+        fhir["FHIR Bundle<br/><i>rule-based, no AI</i>"]
+        report["Report<br/><i>unmapped · drafted · failed</i>"]
+    end
+    subgraph CHK["Checks"]
+        schema["JSON Schema"]
+        m11val["M11 docx validator"]
+        fhirval["HL7 FHIR validator"]
+        human{{"Human review"}}
+    end
+
+    pdf --> ext
+    S1 ==> S2
+    S2 --> S3
+    S3 --> CHK
+    REF -.-> S1
+    REF -.-> S2
+
+    classDef input fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a,stroke-width:1.5px
+    classDef ref fill:#f1f5f9,stroke:#64748b,color:#1e293b,stroke-width:1.5px
+    classDef step fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a,stroke-width:1.5px
+    classDef data fill:#ecfdf5,stroke:#10b981,color:#064e3b,stroke-width:1.5px
+    classDef ai fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:1.5px
+    classDef out fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:1.5px
+    classDef check fill:#ecfdf5,stroke:#10b981,color:#064e3b,stroke-width:1.5px
+    classDef review fill:#d1fae5,stroke:#047857,color:#064e3b,stroke-width:2.5px
+
+    class pdf input
+    class cw,m11,term,ig ref
+    class ext,place,draft,prompts step
+    class json,json2 data
+    class llm ai
+    class docx,fhir,report out
+    class schema,m11val,fhirval check
+    class human review
+
+    linkStyle 0,1,2,3,4,5,6,7,8 stroke:#475569,stroke-width:2px
+    linkStyle 9,10 stroke:#64748b,stroke-width:1.5px,stroke-dasharray:4 3
+```
+
+`resources/research/crosswalk.tsv` maps each v010 section to its v011 destination. Sections with no v010 source go to the LLM step.
+
+![Crosswalk from CPT v010 sections to CPT v011 sections](docs/crosswalk.png)
+
 ## Example output
 
 `examples/Demo-01234/` holds every output for a simulated Phase 3 lung cancer protocol (`Demo-01234_Protocol_CPT-v010-3-1`, a CPT v010 document). Open `Demo-01234_Protocol_CPT-v010-3-1.docx` for the v011 result.
