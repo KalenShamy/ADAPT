@@ -25,8 +25,7 @@ Options:
 - `--skip-review` skips the LLM check of sections copied from v010. That check compares each one to what ICH M11 requires and adds missing content to `<name>.docx` as yellow-highlighted paragraphs after the block they follow. Keep a suggestion by removing the highlight, or delete it; copied text is never changed. `--skip-generate` also skips it.
 - `--no-fhir` skips `<name>.fhir.json`, which is otherwise written from the generated JSON next to the docx (never written with `--skip-generate`).
 - `--dump-context` writes `<name>.context.json`: each section's M11 format and the source content chosen for it.
-- `--validate-m11` checks the final docx against the ICH M11 rules (`tools/validate_m11.py`, Python 3.12). The full report goes to `<name>.m11.txt` and a summary to `<name>.report.txt`.
-- `--validate-cesharp` checks the final docx's CeSHarP structure by importing it to USDM and running the usdm4 rules (`tools/validate_cesharp.py`). The full report goes to `<name>.cesharp.txt`. With `--skip-generate` both validators check `<name>.pre-llm.docx`.
+- `--validate-cesharp` checks the final docx's CeSHarP structure by importing it to USDM and running the usdm4 rules (`tools/validate_cesharp.py`, Python 3.12). The full report goes to `<name>.cesharp.txt` and a summary to `<name>.report.txt`. With `--skip-generate` it checks `<name>.pre-llm.docx`.
 - `--quiet` hides the progress messages (stage names, `[review] 12/87 <section>` counts and elapsed time) that go to stderr. The report lines on stdout are unchanged.
 - `--template` and `--crosswalk` override the defaults.
 

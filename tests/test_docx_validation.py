@@ -17,12 +17,12 @@ class RunDocxValidatorsTests(unittest.TestCase):
             docx = Path(folder) / "a.docx"
             completed = CompletedProcess([], 1, stdout=VALIDATOR_OUTPUT, stderr="")
             with patch.object(cli.subprocess, "run", return_value=completed) as run:
-                lines = cli.run_docx_validators(docx, {"m11": Path("tools/validate_m11.py")})
-            self.assertEqual((Path(folder) / "a.m11.txt").read_text(encoding="utf-8"), VALIDATOR_OUTPUT)
-        self.assertEqual(run.call_args.args[0][1:], ["tools/validate_m11.py", str(docx)])
+                lines = cli.run_docx_validators(docx, {"cesharp": Path("tools/validate_cesharp.py")})
+            self.assertEqual((Path(folder) / "a.cesharp.txt").read_text(encoding="utf-8"), VALIDATOR_OUTPUT)
+        self.assertEqual(run.call_args.args[0][1:], ["tools/validate_cesharp.py", str(docx)])
         self.assertIn("RESULT: INVALID", lines[0])
         self.assertIn("errors=1", lines[0])
-        self.assertIn("a.m11.txt", lines[1])
+        self.assertIn("a.cesharp.txt", lines[1])
 
     def test_reports_stderr_when_validator_could_not_run(self):
         with tempfile.TemporaryDirectory() as folder:

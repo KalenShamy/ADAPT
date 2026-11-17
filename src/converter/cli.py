@@ -26,7 +26,6 @@ from converter.restructure import load_crosswalk, template_outline
 DEFAULT_TEMPLATE = RESOURCES_DIR / "CPT_CoreBWE-v011.docx"
 TOOLS = REPO_ROOT / "tools"
 DOCX_VALIDATORS = (
-    ("validate_m11", "m11", "validate_m11.py"),
     ("validate_cesharp", "cesharp", "validate_cesharp.py"),
 )
 LOG_LINES_SHOWN = 8
@@ -161,8 +160,6 @@ def main() -> None:
     parser.add_argument("--crosswalk", type=Path, default=DEFAULT_CROSSWALK)
     parser.add_argument("--dump-context", action="store_true",
                         help="write <name>.context.json: each section's M11 format and the source content chosen for it")
-    parser.add_argument("--validate-m11", action="store_true",
-                        help="check the output docx against the ICH M11 rules (tools/validate_m11.py)")
     parser.add_argument("--validate-cesharp", action="store_true",
                         help="check the output docx's CeSHarP structure via USDM (tools/validate_cesharp.py)")
     args = parser.parse_args()
