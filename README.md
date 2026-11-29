@@ -83,7 +83,79 @@ flowchart TB
 
 `resources/research/crosswalk.tsv` maps each v010 section to its v011 destination. Sections with no v010 source go to the LLM step.
 
-![Crosswalk from CPT v010 sections to CPT v011 sections](docs/crosswalk.png)
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#94a3b8"
+    lineColor: "#64748b"
+    clusterBkg: "#f8fafc"
+    clusterBorder: "#cbd5e1"
+    edgeLabelBackground: "#ffffff"
+---
+flowchart LR
+    subgraph V10["CPT v010"]
+        direction TB
+        a0["Title page &<br/>Abbreviations"]
+        a1["1 Protocol Summary"]
+        a2["2 Introduction"]
+        a3["3 Objectives & Endpoints"]
+        a4["4 Study Design"]
+        a5["5 Study Population"]
+        a6["6 Study Intervention"]
+        a7["7 Discontinuation"]
+        a8["8 Assessments & Procedures"]
+        a9["9 Statistical Considerations"]
+        a10["10 Supporting Documentation<br/>(Appendices 1-9)"]
+        a11["11 References"]
+    end
+    subgraph V11["CPT v011"]
+        direction TB
+        b0["Title page<br/><i>no v010 source: confidentiality,<br/>version, local sponsor</i>"]
+        b1["1 Protocol Summary"]
+        b2["2 Introduction"]
+        b3["3 Objectives & Estimands"]
+        b4["4 Trial Design<br/><i>also 6.7 continued access<br/>no v010 source: 4.2.2, 4.2.4-4.2.7 rationales</i>"]
+        b5["5 Trial Population<br/><i>also 10.1.4 recruitment, 10.4 contraception</i>"]
+        b6["6 Trial Intervention<br/><i>also 4.3 dose justification<br/>no v010 source: 6.3 administration, 6.9.3 other NIMP</i>"]
+        b7["7 Discontinuation<br/><i>also 10.6 liver stopping criteria</i>"]
+        b8["8 Assessments & Procedures<br/><i>also 10.5 genetics</i>"]
+        b9["9 Adverse Events & Safety (new)<br/><i>from 8.4, 10.3, 10.7<br/>no v010 source: 9.1.3 product complaints</i>"]
+        b10["10 Statistical Considerations<br/><i>no v010 source: 10.3 demographics & baseline</i>"]
+        b11["11 Trial Oversight<br/><i>no v010 source: 11.2.2 sponsor, 11.5 insurance,<br/>11.6 RBQM, 11.10 deviations</i>"]
+        b12["12 Appendix: Supporting Details"]
+        b13["13 Appendix: Glossary<br/><i>from the v010 abbreviations</i>"]
+        b14["14 Appendix: References"]
+    end
+
+    a0 --> b0
+    a1 --> b1
+    a2 --> b2
+    a3 --> b3
+    a4 --> b4
+    a5 --> b5
+    a6 --> b6
+    a7 --> b7
+    a8 --> b8
+    a9 --> b10
+    a10 --> b11
+    a10 --> b12
+    a11 --> b14
+    a8 -.-> b9
+    a10 -.-> b9
+
+    classDef old fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a,stroke-width:1.5px
+    classDef new fill:#ecfdf5,stroke:#10b981,color:#064e3b,stroke-width:1.5px
+    classDef added fill:#d1fae5,stroke:#047857,color:#064e3b,stroke-width:2.5px
+    class a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11 old
+    class b0,b1,b2,b3,b4,b5,b6,b7,b8,b10,b11,b12,b14 new
+    class b9,b13 added
+
+    linkStyle 0,1,2,3,4,5,6,7,8,9,10,11,12 stroke:#475569,stroke-width:2px
+    linkStyle 13,14 stroke:#3b82f6,stroke-width:1.5px,stroke-dasharray:4 3
+```
 
 ## Example output
 
