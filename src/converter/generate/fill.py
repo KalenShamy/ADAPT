@@ -108,6 +108,12 @@ def apply_draft(section: JsonObject, draft: JsonObject, client: LlmClient) -> No
     ]
 
 
+def section_label(section: JsonObject) -> str:
+    """"<number> <title>" for progress messages, or just the title for an unnumbered section."""
+    title = str(section["title"])
+    return f"{section['number']} {title}" if section["number"] else title
+
+
 def generate_missing(
     protocol: JsonObject, client: LlmClient, validate: DocumentValidator | None = None,
     schema: JsonObject | None = None, has_v10_source: frozenset[str] = frozenset(),
@@ -120,7 +126,7 @@ def generate_missing(
     sections = missing_sections(result, schema, has_v10_source)
     for position, section in enumerate(sections, start=1):
         number, title = str(section["number"] or section["title"]), str(section["title"])
-        report_step(progress, "generate", position, len(sections), f"{number} {title}")
+        report_step(progress, "generate", position, len(sections), section_label(section))
         guidance = format_lines(section_format(number)) or [str(line) for line in section.get("x-guidance", [])]
         context = section_context(index, number, title)
         prompt = build_prompt(number, title, guidance, context.text, style_example(number),

@@ -10,7 +10,7 @@ from converter.model import JsonObject
 from converter.generate.client import LlmClient, LlmError
 from converter.generate.context import SourceIndex, block_lines, section_context
 from converter.generate.fill import (
-    MAX_ATTEMPTS, count_and_names, llm_custody, log_llm_step, walk_keyed_sections,
+    MAX_ATTEMPTS, count_and_names, llm_custody, log_llm_step, section_label, walk_keyed_sections,
 )
 from converter.generate.guidance import format_lines, section_format
 from converter.generate.prompts import MAX_DRAFT_WORDS, build_review_prompt, parse_response
@@ -105,7 +105,7 @@ def review_copied_sections(
     sections = reviewable_sections(result)
     for position, section in enumerate(sections, start=1):
         number, title = str(section["number"] or section["title"]), str(section["title"])
-        report_step(progress, "review", position, len(sections), f"{number} {title}")
+        report_step(progress, "review", position, len(sections), section_label(section))
         blocks = section["content"]
         elsewhere = written_elsewhere(section)
         own_text = [block_text(block) for block in blocks]
