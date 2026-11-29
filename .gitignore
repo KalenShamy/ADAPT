@@ -24,3 +24,6 @@ schema/protocol.schema.annotated.json
 /resources/*
 *.md
 !/README.md
+
+# local copy of untracked reference material from protocol-reformatter
+/.local-resources/
