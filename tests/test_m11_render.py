@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import paths  # noqa: F401
 
@@ -20,6 +21,7 @@ from converter.render.docx import (
     label_text, participants_sentence,
 )
 from converter.render.renumber import displayed_numbers
+from converter.render.writer import Writer
 from converter.title_page import render_values
 from converter.validate import load_schema, validate_document
 from minimal_instance_builder import minimal_instance  # noqa: E402  (schema/ is on the path via converter.validate)
@@ -197,6 +199,23 @@ class TitlePageValueTests(unittest.TestCase):
         self.assertEqual(values["signatory"], "Dr A, Medical Director\nDr B")
         self.assertEqual(values["amendment_scope"], "Not Global, Japan")
         self.assertEqual(values["sponsor_approval"], "2025-03-01")
+
+
+class FooterTests(unittest.TestCase):
+    schema = load_schema()
+
+    def footer_label(self, protocol):
+        with tempfile.TemporaryDirectory() as folder, patch.object(Writer, "footers") as footers:
+            DocxRenderer(DEFAULT_TEMPLATE, {}, Path("."), "source").render(protocol, Path(folder) / "out.docx")
+        return footers.call_args.args[0]
+
+    def test_footer_shows_the_protocol_number_over_the_input_file_name(self):
+        protocol = minimal_instance(self.schema)
+        protocol["title_page"]["sponsor_protocol_identifier"] = filled("ABC-123")
+        self.assertEqual(self.footer_label(protocol), "ABC-123")
+
+    def test_footer_falls_back_to_the_input_file_name(self):
+        self.assertEqual(self.footer_label(minimal_instance(self.schema)), "source")
 
 
 def outline_node(number, title, blocks=(), children=()):

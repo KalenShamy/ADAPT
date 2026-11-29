@@ -159,7 +159,7 @@ class DocxRenderer:
             self.section(sections[key], level=1)
         writer.finish_sections()
         writer.fill_toc(self.toc_entries)
-        writer.footers(self.protocol_label or self.protocol_number)
+        writer.footers(self.protocol_number or self.protocol_label)
         self.renumber_table_references()
         writer.save(str(out_path))
 
