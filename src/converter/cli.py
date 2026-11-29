@@ -131,6 +131,7 @@ def convert_file(source_path: Path, out_dir: Path, template: Path, crosswalk_pat
         progress("Rendering the final docx")
         render_docx(generated, layout, assets_dir, template, out_dir / f"{name}.docx", name)
         lines.extend(entry["summary"] for entry in generated["processing_log"][-LOG_LINES_SHOWN:])
+        lines.append(client.usage.summary())
         if fhir:
             progress("Exporting FHIR")
             exported = export_fhir(generated, layout, assets_dir)

@@ -5,7 +5,9 @@ from unittest import mock
 
 import paths  # noqa: F401
 
-from converter.generate.client import ClaudeCliClient, LlmError, make_client, parse_cli_output
+from converter.generate.client import (
+    ClaudeCliClient, LlmError, TokenUsage, make_client, parse_cli_output, parse_codex_usage,
+)
 from converter.generate.fill import generate_missing, missing_sections
 from converter.generate.guidance import section_guidance, style_example
 from converter.generate.prompts import MAX_DRAFT_WORDS, build_prompt
@@ -139,7 +141,12 @@ class FillTests(unittest.TestCase):
 
 class ClientTests(unittest.TestCase):
     def test_parse_cli_output(self):
-        self.assertEqual(parse_cli_output(json.dumps({"is_error": False, "result": "hi"})), "hi")
+        envelope = {"is_error": False, "result": "hi", "usage": {
+            "input_tokens": 2, "cache_creation_input_tokens": 30, "cache_read_input_tokens": 400, "output_tokens": 5}}
+        text, usage = parse_cli_output(json.dumps(envelope))
+        self.assertEqual(text, "hi")
+        self.assertEqual(usage, TokenUsage(calls=1, input_tokens=2, cache_write_tokens=30,
+                                           cache_read_tokens=400, output_tokens=5))
         with self.assertRaises(LlmError):
             parse_cli_output(json.dumps({"is_error": True, "result": "bad"}))
         with self.assertRaises(LlmError):
@@ -151,6 +158,17 @@ class ClientTests(unittest.TestCase):
             ClaudeCliClient().complete("Age ≥ 18 years")
         self.assertEqual(run.call_args.kwargs["encoding"], "utf-8")
         self.assertEqual(run.call_args.kwargs["input"], "Age ≥ 18 years")
+
+    def test_codex_usage_counts_cached_input_once(self):
+        stdout = "\n".join([
+            json.dumps({"type": "turn.started"}),
+            "not json",
+            json.dumps({"type": "turn.completed", "usage": {
+                "input_tokens": 16391, "cached_input_tokens": 13312, "cache_write_input_tokens": 0,
+                "output_tokens": 5, "reasoning_output_tokens": 0}}),
+        ])
+        self.assertEqual(parse_codex_usage(stdout), TokenUsage(calls=1, input_tokens=3079, cache_read_tokens=13312,
+                                                               output_tokens=5))
 
     def test_unknown_backend(self):
         with self.assertRaises(ValueError):

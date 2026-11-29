@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
@@ -17,6 +18,29 @@ API_DEFAULT_MODEL = "claude-sonnet-5-5"
 
 class LlmError(RuntimeError):
     pass
+
+
+@dataclass
+class TokenUsage:
+    """Token counts split the way providers price them: uncached input, cache writes, cache reads, output."""
+
+    calls: int = 0
+    input_tokens: int = 0
+    cache_write_tokens: int = 0
+    cache_read_tokens: int = 0
+    output_tokens: int = 0
+
+    def add(self, other: "TokenUsage") -> None:
+        self.calls += other.calls
+        self.input_tokens += other.input_tokens
+        self.cache_write_tokens += other.cache_write_tokens
+        self.cache_read_tokens += other.cache_read_tokens
+        self.output_tokens += other.output_tokens
+
+    def summary(self) -> str:
+        return (f"LLM usage: {self.calls} calls, {self.input_tokens:,} input, "
+                f"{self.cache_write_tokens:,} cache-write, {self.cache_read_tokens:,} cache-read, "
+                f"{self.output_tokens:,} output tokens")
 
 
 class LlmClient(Protocol):
@@ -34,6 +58,7 @@ class ClaudeCliClient:
     def __init__(self, model: str = DEFAULT_MODEL, timeout: int = CLI_TIMEOUT_SECONDS) -> None:
         self.model = model
         self.timeout = timeout
+        self.usage = TokenUsage()
 
     def complete(self, prompt: str) -> str:
         command = [
@@ -55,10 +80,12 @@ class ClaudeCliClient:
             raise LlmError(f"claude CLI failed: {error}") from error
         if result.returncode != 0:
             raise LlmError(f"claude CLI exited {result.returncode}: {result.stderr.strip()[:300]}")
-        return parse_cli_output(result.stdout)
+        text, usage = parse_cli_output(result.stdout)
+        self.usage.add(usage)
+        return text
 
 
-def parse_cli_output(stdout: str) -> str:
+def parse_cli_output(stdout: str) -> tuple[str, TokenUsage]:
     try:
         envelope = json.loads(stdout)
     except json.JSONDecodeError as error:
@@ -68,7 +95,15 @@ def parse_cli_output(stdout: str) -> str:
     text = envelope.get("result")
     if not isinstance(text, str):
         raise LlmError("claude CLI JSON has no string 'result'")
-    return text
+    counts = envelope.get("usage") or {}
+    usage = TokenUsage(
+        calls=1,
+        input_tokens=counts.get("input_tokens", 0),
+        cache_write_tokens=counts.get("cache_creation_input_tokens", 0),
+        cache_read_tokens=counts.get("cache_read_input_tokens", 0),
+        output_tokens=counts.get("output_tokens", 0),
+    )
+    return text, usage
 
 
 class AnthropicApiClient:
@@ -85,6 +120,7 @@ class AnthropicApiClient:
             raise LlmError("ANTHROPIC_API_KEY is not set")
         self.model = model
         self.max_tokens = max_tokens
+        self.usage = TokenUsage()
         self._client = anthropic.Anthropic()
 
     def complete(self, prompt: str) -> str:
@@ -93,6 +129,13 @@ class AnthropicApiClient:
             max_tokens=self.max_tokens,
             messages=[{"role": "user", "content": prompt}],
         )
+        self.usage.add(TokenUsage(
+            calls=1,
+            input_tokens=message.usage.input_tokens,
+            cache_write_tokens=message.usage.cache_creation_input_tokens or 0,
+            cache_read_tokens=message.usage.cache_read_input_tokens or 0,
+            output_tokens=message.usage.output_tokens,
+        ))
         return "".join(block.text for block in message.content if block.type == "text")
 
 
@@ -108,12 +151,14 @@ class CodexCliClient:
         self.model = model or "codex-default"
         self._model_flag = ["--model", model] if model else []
         self.timeout = timeout
+        self.usage = TokenUsage()
 
     def complete(self, prompt: str) -> str:
         with tempfile.TemporaryDirectory() as work_dir:
             reply_path = Path(work_dir) / "reply.txt"
             command = [
                 "codex", "exec", *self._model_flag,
+                "--json",
                 "--sandbox", "read-only",
                 "--ephemeral",
                 "--skip-git-repo-check",
@@ -131,10 +176,39 @@ class CodexCliClient:
                 raise LlmError(f"codex CLI exited {result.returncode}: {result.stderr.strip()[:300]}")
             if not reply_path.exists():
                 raise LlmError("codex CLI wrote no final message")
+            self.usage.add(parse_codex_usage(result.stdout))
             return reply_path.read_text()
 
 
-def make_client(backend: str, model: str | None = None) -> LlmClient:
+def parse_codex_usage(stdout: str) -> TokenUsage:
+    """Sum the usage of each turn.completed event in `codex exec --json` output.
+
+    Codex's input_tokens includes cached and cache-written tokens, so they are subtracted to get uncached input.
+    """
+    usage = TokenUsage(calls=1)
+    for line in stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(event, dict) or event.get("type") != "turn.completed":
+            continue
+        counts = event.get("usage") or {}
+        cache_read = counts.get("cached_input_tokens", 0)
+        cache_write = counts.get("cache_write_input_tokens", 0)
+        usage.add(TokenUsage(
+            input_tokens=counts.get("input_tokens", 0) - cache_read - cache_write,
+            cache_write_tokens=cache_write,
+            cache_read_tokens=cache_read,
+            output_tokens=counts.get("output_tokens", 0),
+        ))
+    return usage
+
+
+UsageTrackingClient = ClaudeCliClient | AnthropicApiClient | CodexCliClient
+
+
+def make_client(backend: str, model: str | None = None) -> UsageTrackingClient:
     if backend == "cli":
         return ClaudeCliClient(model) if model else ClaudeCliClient()
     if backend == "api":
