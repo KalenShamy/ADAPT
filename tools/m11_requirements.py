@@ -450,6 +450,15 @@ class Hit:
         return self.block, self.row, self.column, self.line
 
 
+def shown_text(paragraph: DocxParagraph) -> str:
+    """The paragraph's text as Word shows it: the v011 level-1 heading and TOC styles set all caps."""
+    style = paragraph.style
+    while style is not None and style.font.all_caps is None:
+        style = style.base_style
+    caps = style is not None and style.font.all_caps
+    return paragraph.text.upper() if caps else paragraph.text
+
+
 class Document:
     def __init__(self, path: Path) -> None:
         document = docx.Document(str(path))
@@ -460,7 +469,7 @@ class Document:
             if element.tag == qn("w:p"):
                 paragraph = DocxParagraph(element, document)
                 style = paragraph.style.name if paragraph.style is not None else ""
-                block = Block(position, style, clean_lines(paragraph.text),
+                block = Block(position, style, clean_lines(shown_text(paragraph)),
                               has_image=bool(element.findall(".//" + qn("w:drawing"))))
                 if style in STYLES["headings"]:
                     block.level = STYLES["headings"].index(style) + 1
